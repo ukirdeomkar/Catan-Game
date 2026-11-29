@@ -279,9 +279,9 @@ async fn service_worker() -> impl IntoResponse {
 }
 
 /// Package name of the Android Trusted Web Activity (TWA) built with Bubblewrap.
-const ANDROID_PACKAGE_NAME: &str = "org.playcatanou.twa";
+const ANDROID_PACKAGE_NAME: &str = "org.hexports.twa";
 
-/// SHA-256 fingerprints accepted for the Android TWA `org.playcatanou.twa`.
+/// SHA-256 fingerprints accepted for the Android TWA `org.hexports.twa`.
 ///
 /// Both are published so the app verifies regardless of how it was installed:
 /// - the **upload key** that signs our release `.aab` (used for local/side-loaded
@@ -2480,8 +2480,8 @@ mod tests {
             "the privacy page must not name the retired host: {body}"
         );
         assert!(
-            body.contains("org.playcatanou.twa"),
-            "the Play package id is unchanged and must still be shown: {body}"
+            body.contains("org.hexports.twa"),
+            "the Play package id must be the renamed hexports id: {body}"
         );
         assert!(
             body.contains("not affiliated with") && body.contains("CATAN GmbH"),
