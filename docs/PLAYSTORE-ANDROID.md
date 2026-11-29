@@ -47,7 +47,7 @@ Build, trade, and settle your island - grab the best ports and win.
 
 | Field | Value |
 |-------|-------|
-| Android package name | `org.playcatanou.twa` |
+| Android package name | `org.hexports.twa` |
 | Host | `playcatanou.duckdns.org` |
 | `versionCode` | `3` (Hex Ports update, OMK-644; Play upload pending) |
 | `versionName` | `1.2.0` |
@@ -61,11 +61,12 @@ protection rejects any bundle below API 24 ("Play automatic protection requires 
 SDK version of 24 or higher"). Older devices below API 24 are therefore out of scope for
 the Play Store listing.
 
-The package name is the **existing published app's** package, kept unchanged for OMK-636 so
-Google Play treats the Hex Ports rebrand as an **update to the same listing**, not a new app.
-It is used consistently in the Bubblewrap manifest, `assetlinks.json`, and this doc. The host
-also stays `playcatanou.duckdns.org` for the same reason: the TWA must keep serving the URL
-already verified for the installed app. Only the display name, artwork, and copy change.
+The package name was renamed to `org.hexports.twa` by OMK-716. Google Play cannot rename an
+existing app, so the next `.aab` is a **new Play listing** at this package id; the earlier
+`org.playcatanou.twa` listing is not migrated. It is used consistently in the Bubblewrap
+manifest, `assetlinks.json`, and this doc. The host stays `playcatanou.duckdns.org` for the
+TWA: the app keeps serving the URL already verified for the origin, and the host is
+independent of the package id. Only the display name, artwork, and copy change.
 
 ## Launcher icon (maskable / adaptive)
 
@@ -148,7 +149,7 @@ Bubblewrap generates the Android project from `twa-manifest.json`. To start a fr
 ```bash
 npx @bubblewrap/cli init \
   --manifest https://playcatanou.duckdns.org/static/branding/site.webmanifest
-# edit twa-manifest.json: packageId org.playcatanou.twa, signingKey path/alias,
+# edit twa-manifest.json: packageId org.hexports.twa, signingKey path/alias,
 # minSdkVersion 24 (Play requires >= 24), versions,
 # maskableIconUrl (icon-maskable-512.png) and backgroundColor #12181f
 npx @bubblewrap/cli build

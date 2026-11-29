@@ -9,7 +9,7 @@ game.
 | Public URL | `https://playcatanou.duckdns.org/privacy` |
 | Served from | `src/handlers.rs` → `render::privacy_page()` (`src/render.rs`) |
 | Reachable without login | yes (static server-rendered HTML) |
-| Applies to | website + Android app `org.playcatanou.twa` |
+| Applies to | website + Android app `org.hexports.twa` |
 | Content of record | the page itself — this doc only records the URL and the data-safety answers |
 
 ## Data-safety summary (matches the on-page policy)
