@@ -2,7 +2,7 @@
 
 This is the Phase 0 Android shell for Hex Ports. It packages the existing PWA as a
 **Trusted Web Activity (TWA)** with [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap).
-The Rust backend is unchanged; the TWA renders `https://playcatanou.duckdns.org` in Chrome.
+The Rust backend is unchanged; the TWA renders `https://hexports.duckdns.org` in Chrome.
 
 ## Play Store listing copy
 
@@ -48,7 +48,7 @@ Build, trade, and settle your island - grab the best ports and win.
 | Field | Value |
 |-------|-------|
 | Android package name | `org.hexports.twa` |
-| Host | `playcatanou.duckdns.org` |
+| Host | `hexports.duckdns.org` |
 | `versionCode` | `3` (Hex Ports update, OMK-644; Play upload pending) |
 | `versionName` | `1.2.0` |
 | `minSdkVersion` | 24 |
@@ -64,9 +64,9 @@ the Play Store listing.
 The package name was renamed to `org.hexports.twa` by OMK-716. Google Play cannot rename an
 existing app, so the next `.aab` is a **new Play listing** at this package id; the earlier
 `org.playcatanou.twa` listing is not migrated. It is used consistently in the Bubblewrap
-manifest, `assetlinks.json`, and this doc. The host stays `playcatanou.duckdns.org` for the
-TWA: the app keeps serving the URL already verified for the origin, and the host is
-independent of the package id. Only the display name, artwork, and copy change.
+manifest, `assetlinks.json`, and this doc. The TWA host is `hexports.duckdns.org`;
+`playcatanou.duckdns.org` keeps serving the same app as a working alias so existing installs
+and links stay reachable. Only the display name, artwork, and copy change.
 
 ## Launcher icon (maskable / adaptive)
 
@@ -90,7 +90,7 @@ clipped — a circular or squircle mask crops only the dark wooden frame, never 
 The generated Android project must opt into them. After `bubblewrap init`, edit
 `twa-manifest.json`:
 
-- `"maskableIconUrl": "https://playcatanou.duckdns.org/static/branding/icon-maskable-512.png"`
+- `"maskableIconUrl": "https://hexports.duckdns.org/static/branding/icon-maskable-512.png"`
 - `"backgroundColor": "#12181f"`
 
 If the generated project hardcodes a white `ic_launcher_background` (Bubblewrap versions
@@ -139,7 +139,7 @@ rotate a certificate.
 Verify with:
 
 ```bash
-curl -s https://playcatanou.duckdns.org/.well-known/assetlinks.json
+curl -s https://hexports.duckdns.org/.well-known/assetlinks.json
 ```
 
 ## Rebuilding the bundle
@@ -148,7 +148,7 @@ Bubblewrap generates the Android project from `twa-manifest.json`. To start a fr
 
 ```bash
 npx @bubblewrap/cli init \
-  --manifest https://playcatanou.duckdns.org/static/branding/site.webmanifest
+  --manifest https://hexports.duckdns.org/static/branding/site.webmanifest
 # edit twa-manifest.json: packageId org.hexports.twa, signingKey path/alias,
 # minSdkVersion 24 (Play requires >= 24), versions,
 # maskableIconUrl (icon-maskable-512.png) and backgroundColor #12181f

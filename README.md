@@ -3,7 +3,7 @@
 A small, self-hosted multiplayer **hex-and-trade board game**. Rust backend, server-rendered
 HTML + SVG board, live updates over SSE. No JavaScript framework, no database, no bloat.
 
-**Play it now: <https://playcatanou.duckdns.org>** — or install the Android app from
+**Play it now: <https://hexports.duckdns.org>** — or install the Android app from
 **[Google Play](https://play.google.com/store/apps/details?id=org.playcatanou.twa)**.
 
 ---
@@ -116,8 +116,8 @@ file idempotently.
 
 The prod compose sets `CATAN_PUBLIC_URL=https://hexports.duckdns.org`, so
 `/robots.txt` and `/sitemap.xml` advertise `hexports.duckdns.org` as the canonical
-origin. `playcatanou.duckdns.org` keeps serving the same app as an alias (the TWA
-still points at it). Leave `CATAN_PUBLIC_URL` unset to fall back to
+origin. `playcatanou.duckdns.org` keeps serving the same app as a working alias (the TWA
+now points at `hexports`). Leave `CATAN_PUBLIC_URL` unset to fall back to
 `hexports.duckdns.org`.
 
 Set `CATAN_NOINDEX=1` on a staging/preview instance: it serves `X-Robots-Tag:
